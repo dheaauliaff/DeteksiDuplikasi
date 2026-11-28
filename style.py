@@ -1,6 +1,7 @@
 import streamlit as st
 
 def load_css():
+
     st.markdown(
         """
         <style>
@@ -33,9 +34,46 @@ def load_css():
             padding: 10px 20px !important;
             text-align: center;
             box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.18);
-            z-index: 900 !important;
+            z-index: 999999 !important;
             border-radius: 0 !important;
             box-sizing: border-box;
+        }
+
+        .st-key-top_nav {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            width: 300px !important;
+            z-index: 1000000 !important;
+            background: transparent !important;
+        }
+
+        .st-key-top_nav [data-testid="stHorizontalBlock"] {
+            gap: 5px !important;
+        }
+
+        .st-key-top_nav [data-testid="stColumn"] {
+            padding: 0 !important;
+        }
+
+        .st-key-top_nav .stButton > button {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.30) !important;
+            border-radius: 8px !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            height: 42px !important;
+            padding: 6px 18px !important;
+
+            min-width: 120px !important;
+            white-space: nowrap !important;
+        }
+
+        .st-key-top_nav .stButton > button:hover {
+            background-color: rgba(255, 255, 255, 0.28) !important;
+
+            color: white !important;
         }
 
         .main_header h1 {
@@ -54,66 +92,8 @@ def load_css():
         [data-testid="stAppViewContainer"] .main .block-container {
             padding-top: 120px !important;
         }
-
-
-        /* ==================================================
-           SIDEBAR
-        ================================================== */
-
-        [data-testid="stSidebar"] {
-            background: linear-gradient(
-                135deg,
-                #6c4ed9,
-                #4f7cff
-            ) !important;
-            border-right: none;
-            padding-top: 60px !important;
-            z-index: 1000 !important;
-        }
-
-        /* ==================================================
-        TOMBOL BUKA / TUTUP SIDEBAR
-        ================================================== */
-
-        /* ==================================================
-        TULISAN SIDEBAR
-        ================================================== */
-
-        [data-testid="stSidebar"] h1,
-        [data-testid="stSidebar"] h2,
-        [data-testid="stSidebar"] h3 {
-            color: white !important;
-            font-size: 25px !important;
-            font-weight: 700 !important;
-            margin-bottom: 10px !important;
-            text-align: center !important;
-            letter-spacing: 0.5px;
-        }
-
-        [data-testid="stSidebar"] p {
-            color: white !important;
-            font-size: 18px !important;
-            font-weight: 500 !important;
-        }
-
-
-        /* ==================================================
-        MENU RADIO
-        ================================================== */
-
-        [data-testid="stSidebar"] label {
-            color: white !important;
-            font-size: 18px !important;
-            font-weight: 500 !important;
-            padding-top: 8px !important;
-            padding-bottom: 8px !important;
-            text-align: center !important;
-        }
-
-        [data-testid="stSidebar"] [data-testid="stRadio"] > div {
-            align-items: center !important;
-        }
-
+    
+       
         /* ==================================================
            CARD
         ================================================== */
