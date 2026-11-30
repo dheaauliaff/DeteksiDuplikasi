@@ -503,7 +503,89 @@ def load_css():
             font-weight: 700 !important;
             margin: 25px 0 18px 0 !important;
         }
+
+            /* ==================================================
+            DETAIL PROSES INTERNAL
+            ================================================== */
+
+            .detail-section-title {
+                color: white !important;
+                text-align: center !important;
+                font-size: 22px !important;
+                font-weight: 700 !important;
+                margin: 25px 0 20px 0 !important;
+            }
+
+            /* Card utama detail */
+            .st-key-detail_nested_card,
+            .st-key-detail_hash_card {
+                background-color: white !important;
+                border-radius: 16px !important;
+                padding: 0 0 20px 0 !important;
+                margin: 0 5px 15px 5px !important;
+                border: 1px solid #e5e7eb !important;
+                box-shadow: 0px 5px 15px rgba(0,0,0,0.18) !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+
+            /* Isi card */
+            .st-key-detail_nested_card > div,
+            .st-key-detail_hash_card > div {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+
+            /* Header full width */
+            .st-key-detail_nested_card > div:first-child,
+            .st-key-detail_hash_card > div:first-child {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            /* Header detail */
+            .detail-card-header {
+                padding: 13px 18px !important;
+                margin: 0 0 18px 0 !important;
+                font-size: 18px !important;
+                font-weight: 700 !important;
+            }
+
+            /* Nested Loop */
+            .nested-detail-header {
+                background: linear-gradient(
+                    135deg,
+                    #6c4ed9,
+                    #8b6bea
+                ) !important;
+                color: white !important;
+            }
+
+            /* Hash Set */
+            .hash-detail-header {
+                background: linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f8cff
+                ) !important;
+                color: white !important;
+            }
+
+            /* Expander di dalam card */
+            .st-key-detail_nested_card [data-testid="stExpander"],
+            .st-key-detail_hash_card [data-testid="stExpander"] {
+                border-radius: 10px !important;
+                border: 1px solid #e5e7eb !important;
+                margin-bottom: 10px !important;
+            }
+
+            /* Teks penjelasan */
+            .st-key-detail_nested_card p,
+            .st-key-detail_hash_card p {
+                line-height: 1.6 !important;
+            }
         </style>
         """,
         unsafe_allow_html=True
     )
+

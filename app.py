@@ -401,8 +401,16 @@ elif menu == "Deteksi Duplikasi":
             # HASIL NESTED LOOP
             # -------------------------------------------------
             with kolom_nested:
-                with st.container(border=True):
-                    st.subheader("Nested Loop")
+                with st.container(key="nested_result_card"):
+
+                    st.markdown(
+                        """
+                        <div class="result-card-header nested-result-header">
+                            🔄 &nbsp; Nested Loop
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     st.write(
                         f"**Data Duplikat:** "
@@ -444,12 +452,21 @@ elif menu == "Deteksi Duplikasi":
                     else:
                         st.info("Tidak ditemukan data duplikat.")
 
+
             # -------------------------------------------------
             # HASIL HASH SET
             # -------------------------------------------------
             with kolom_hash:
-                with st.container(border=True):
-                    st.subheader("Hash Set")
+                with st.container(key="hash_result_card"):
+
+                    st.markdown(
+                        """
+                        <div class="result-card-header hash-result-header">
+                            ⬡ &nbsp; Hash Set
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     st.write(
                         f"**Data Duplikat:** "
@@ -490,21 +507,37 @@ elif menu == "Deteksi Duplikasi":
                         )
                     else:
                         st.info("Tidak ditemukan data duplikat.")
-
             # =================================================
             # DETAIL PROSES INTERNAL ALGORITMA
             # =================================================
             st.divider()
-            st.subheader("Detail Proses Internal Algoritma")
+
+            st.markdown(
+                """
+                <div class="detail-section-title">
+                    Detail Proses Internal Algoritma
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
             kolom_detail_nested, kolom_detail_hash = st.columns(2)
+
 
             # -------------------------------------------------
             # PROSES NESTED LOOP
             # -------------------------------------------------
             with kolom_detail_nested:
-                with st.container(border=True):
-                    st.markdown("### 🔵 Proses Nested Loop")
+                with st.container(key="detail_nested_card"):
+
+                    st.markdown(
+                        """
+                        <div class="detail-card-header nested-detail-header">
+                            🔵 &nbsp; Proses Nested Loop
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     st.write(
                         "Algoritma membandingkan email peserta baru "
@@ -512,9 +545,11 @@ elif menu == "Deteksi Duplikasi":
                     )
 
                     for langkah in hasil_nested["langkah"]:
+
                         with st.expander(
                             f"Langkah {langkah['nomor']} - {langkah['nama']}"
                         ):
+
                             st.write(
                                 "Email peserta:",
                                 langkah["email"]
@@ -524,6 +559,7 @@ elif menu == "Deteksi Duplikasi":
                                 langkah["detail"],
                                 start=1
                             ):
+
                                 st.write(
                                     f"{urutan}. "
                                     f"{detail['email_diperiksa']} "
@@ -536,19 +572,34 @@ elif menu == "Deteksi Duplikasi":
                                         f"pada posisi {detail['posisi']}."
                                     )
                                 else:
-                                    st.warning("Email tidak sama.")
+                                    st.warning(
+                                        "Email tidak sama."
+                                    )
 
                             if langkah["status"] == "Duplikat":
-                                st.error(langkah["keterangan"])
+                                st.error(
+                                    langkah["keterangan"]
+                                )
                             else:
-                                st.success(langkah["keterangan"])
+                                st.success(
+                                    langkah["keterangan"]
+                                )
+
 
             # -------------------------------------------------
             # PROSES HASH SET
             # -------------------------------------------------
             with kolom_detail_hash:
-                with st.container(border=True):
-                    st.markdown("### 🟢 Proses Hash Set")
+                with st.container(key="detail_hash_card"):
+
+                    st.markdown(
+                        """
+                        <div class="detail-card-header hash-detail-header">
+                            🟢 &nbsp; Proses Hash Set
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     st.write(
                         "Algoritma membentuk Hash Set dari email peserta "
@@ -556,43 +607,65 @@ elif menu == "Deteksi Duplikasi":
                         "email peserta baru."
                     )
 
-                    with st.expander("Tahap 1 - Membentuk Hash Set"):
-                        st.write("Email yang dimasukkan ke Hash Set:")
+                    with st.expander(
+                        "Tahap 1 - Membentuk Hash Set"
+                    ):
 
-                        for email_terdaftar in hasil_hash["isi_awal_hash_set"]:
+                        st.write(
+                            "Email yang dimasukkan ke Hash Set:"
+                        )
+
+                        for email_terdaftar in hasil_hash[
+                            "isi_awal_hash_set"
+                        ]:
                             st.code(email_terdaftar)
 
                     for langkah in hasil_hash["langkah"]:
+
                         with st.expander(
                             f"Langkah {langkah['nomor']} - {langkah['nama']}"
                         ):
+
                             st.write(
                                 "Email yang diperiksa:",
                                 langkah["email"]
                             )
 
                             if langkah["ditemukan"]:
-                                st.success("Email ditemukan di Hash Set!")
-                                st.error("Status: Duplikat")
+                                st.success(
+                                    "Email ditemukan di Hash Set!"
+                                )
+
+                                st.error(
+                                    "Status: Duplikat"
+                                )
+
                             else:
                                 st.warning(
                                     "Email tidak ditemukan di Hash Set."
                                 )
+
                                 st.success(
                                     "Email ditambahkan ke Hash Set."
                                 )
 
-                            st.write(langkah["keterangan"])
+                            st.write(
+                                langkah["keterangan"]
+                            )
 
-                    with st.expander("Tahap Akhir - Isi Hash Set"):
+                    with st.expander(
+                        "Tahap Akhir - Isi Hash Set"
+                    ):
+
                         st.write(
                             "Email yang tersimpan setelah seluruh "
                             "peserta baru diperiksa:"
                         )
 
-                        for email_terdaftar in hasil_hash["isi_akhir_hash_set"]:
+                        for email_terdaftar in hasil_hash[
+                            "isi_akhir_hash_set"
+                        ]:
                             st.code(email_terdaftar)
-
             # =================================================
             # KESIMPULAN PERBANDINGAN
             # =================================================
