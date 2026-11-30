@@ -289,7 +289,7 @@ if menu == "Dashboard":
 # ============================================================
 # 7. HALAMAN HASIL DETEKSI
 # ============================================================
-elif menu == "Hasil Deteksi":
+elif menu == "Deteksi Duplikasi":
 
     with st.container(key="hasil_header_card"):
         st.markdown(
@@ -328,7 +328,7 @@ elif menu == "Hasil Deteksi":
         # TOMBOL MULAI DETEKSI
         # ----------------------------------------------------
         if st.button(
-            "▶ Mulai Deteksi",
+            "▶ Deteksi Duplikasi",
             type="primary",
             use_container_width=True
         ):
