@@ -94,32 +94,207 @@ def load_css():
         }
     
        
-        /* ==================================================
-           CARD
+       /* ==================================================
+        WELCOME CARD DASHBOARD
         ================================================== */
 
-        .custom-card{
-            background-color: #ffffff;
+        .welcome-card {
+            width: 80%;
+            margin: 25px auto 30px auto;
+            padding: 40px;
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #4f7cff
+            );
+            border-radius: 22px;
+            box-shadow:
+                0px 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* JUDUL */
+        .welcome-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        /* BAGIAN CARD STATISTIK */
+        .welcome-stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* CARD KECIL DI DALAM CARD UTAMA */
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            width: 260px;
             padding: 20px;
-            border-radius: 14px;
-            border: 1px solid #dfe4ec;
-            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
-            margin-bottom: 15px;
+            border-radius: 16px;
+            box-shadow:
+                0px 5px 15px rgba(0, 0, 0, 0.12);
+            box-sizing: border-box;
         }
 
-        /* Card Streamlit */
-        [data-testid="stVerticalBlockBorderWrapper"] {
-            background-color: #ffffff;
-            border-radius: 16px !important;
-            border: 1px solid #e1e5ec !important;
-            box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.10) !important;
-            padding: 8px;
+        /* JUDUL CARD KECIL */
+        .stat-title {
+            color: #555;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
+        /* ANGKA */
+        .stat-value {
+            color: #5b3cc4;
+            font-size: 30px;
+            font-weight: 700;
+        }
 
         /* ==================================================
-           HEADER CARD ALGORITMA
+        HEADER HASIL DETEKSI
         ================================================== */
+
+        .st-key-hasil_header_card {
+            width: 80%;
+            margin: 25px auto 30px auto;
+        }
+
+        .hasil-header {
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #4f7cff
+            );
+            padding: 35px 40px;
+            border-radius: 22px;
+            box-shadow:
+                0px 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .hasil-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hasil-subtitle {
+            color: white;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* ==================================================
+        CARD DAFTAR PESERTA
+        ================================================== */
+
+        .st-key-participant_card {
+            width: 80%;
+            margin: 0 auto 30px auto;
+            padding: 30px 40px;
+
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #4f7cff
+            );
+
+            border-radius: 22px;
+            box-shadow:
+                0px 8px 20px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+        }
+
+
+        /* JUDUL DAFTAR PESERTA */
+        .st-key-participant_card .participant-title {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+
+        /* TABEL */
+        .st-key-participant_card [data-testid="stDataFrame"] {
+            background-color: white;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        /* ==================================================
+        CARD DAFTAR PESERTA BARU
+        ================================================== */
+        .input-card {
+            text-align: center;
+        }
+
+        .input-title {
+            color: white !important;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .st-key-new_participant_card {
+            width: 80%;
+            margin: 0 auto 30px auto;
+            padding: 30px 40px;
+
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #4f7cff
+            );
+            border-radius: 22px;
+            box-shadow:
+                0px 8px 20px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+        }
+
+        /* JUDUL */
+        .st-key-new_participant_card .participant-title {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* TABEL */
+        .st-key-new_participant_card [data-testid="stDataFrame"] {
+            background-color: white;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        /* CARD INPUT PESERTA */
+        .st-key-new_participant_card [data-testid="stForm"] {
+            background-color: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 16px;
+            box-shadow:
+                0px 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        /* JUDUL INPUT */
+        .st-key-new_participant_card [data-testid="stForm"] label {
+            font-weight: 600;
+        }
+
+/* ==================================================
+ HEADER CARD ALGORITMA
+================================================== */
 
         .algorithm-header {
             padding: 12px 16px;
@@ -140,7 +315,6 @@ def load_css():
             color: #2563eb;
             border-left: 5px solid #3b82f6;
         }
-
 
         /* ==================================================
            BOX INFORMASI
@@ -165,6 +339,40 @@ def load_css():
             border-radius: 10px;
             padding: 12px 15px;
             margin-top: 10px;
+        }
+
+        /* ==================================================
+        CARD KONTROL DETEKSI
+        ================================================== */
+
+        .st-key-detection_control_card {
+            width: 80%;
+            margin: 0 auto 30px auto;
+            padding: 25px 40px;
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #4f7cff
+            );
+            border-radius: 22px;
+            box-shadow:
+                0px 8px 20px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .detection-info {
+            margin-bottom: 18px;
+        }
+
+        .detection-count {
+            color: white;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .detection-count b {
+            font-weight: 700;
         }
 
 
@@ -215,7 +423,86 @@ def load_css():
             border: 1px solid #e5e7eb;
             box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.06);
         }
+        /* ==================================================
+        CARD HASIL NESTED LOOP & HASH SET
+        ================================================== */
 
+        .st-key-nested_result_card,
+        .st-key-hash_result_card {
+            background-color: #ffffff !important;
+            border-radius: 16px !important;
+
+            padding: 0 0 20px 0 !important;
+
+            margin: 0 5px 15px 5px !important;
+
+            border: 1px solid #e5e7eb !important;
+
+            box-shadow:
+                0px 5px 15px rgba(0, 0, 0, 0.18) !important;
+
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+        .st-key-nested_result_card > div:first-child,
+        .st-key-hash_result_card > div:first-child {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .st-key-nested_result_card > div,
+        .st-key-hash_result_card > div {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        /* ==================================================
+        HEADER CARD HASIL
+        ================================================== */
+
+        .result-card-header {
+            padding: 13px 18px !important;
+            margin: 0 0 18px 0 !important;
+            font-size: 18px !important;
+            font-weight: 700 !important;
+        }
+
+        /* ==================================================
+        HEADER NESTED LOOP
+        ================================================== */
+        .nested-result-header {
+            background: linear-gradient(
+                135deg,
+                #6c4ed9,
+                #8b6bea
+            ) !important;
+            color: white !important;
+        }
+
+        /* ==================================================
+        HEADER HASH SET
+        ================================================== */
+
+        .hash-result-header {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f8cff
+            ) !important;
+            color: white !important;
+        }
+
+
+        /* ==================================================
+        JUDUL HASIL PERBANDINGAN
+        ================================================== */
+
+        .hasil-perbandingan-title {
+            color: white !important;
+            text-align: center !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            margin: 25px 0 18px 0 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True

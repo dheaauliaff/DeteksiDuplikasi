@@ -1,4 +1,6 @@
+# ============================================================
 # LIBRARY
+# ============================================================
 import streamlit as st
 import pandas as pd
 
@@ -11,16 +13,21 @@ from utils import (
     case_hash_set
 )
 
+# ============================================================
 # 1. KONFIGURASI HALAMAN
+# ============================================================
 st.set_page_config(
     page_title="Perbandingan Algoritma",
     page_icon="🔍",
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
 load_css()
 
+# ============================================================
 # 2. JUDUL WEBSITE
+# ============================================================
 st.markdown(
     """
     <div class="main_header">
@@ -35,26 +42,30 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# ============================================================
 # 3. NAVIGASI ATAS
+# ============================================================
 if "menu" not in st.session_state:
     st.session_state.menu = "Dashboard"
+
 with st.container(key="top_nav"):
-    kolom_dashboard, kolom_input, kolom_hasil = st.columns(3)
+    kolom_dashboard, kolom_hasil = st.columns([1, 1])
+
     with kolom_dashboard:
-        if st.button("Dashboard"):
+        if st.button("Dashboard", use_container_width=True):
             st.session_state.menu = "Dashboard"
             st.rerun()
-    with kolom_input:
-        if st.button("Input Peserta"):
-            st.session_state.menu = "Input Peserta"
-            st.rerun()
+
     with kolom_hasil:
-        if st.button("Hasil Deteksi"):
+        if st.button("Hasil Deteksi", use_container_width=True):
             st.session_state.menu = "Hasil Deteksi"
             st.rerun()
+
 menu = st.session_state.menu
 
+# ============================================================
 # 4. DATA PESERTA AWAL
+# ============================================================
 peserta_awal = [
     {"nama": "Dhea", "email": "dhea@gmail.com"},
     {"nama": "Andhini", "email": "andhini@gmail.com"},
@@ -70,341 +81,545 @@ peserta_awal = [
     {"nama": "Maya", "email": "maya@gmail.com"},
 ]
 
+# ============================================================
 # 5. SESSION STATE
+# ============================================================
 state_awal = {
     "peserta_baru": [],
     "hasil_nested": None,
     "hasil_hash": None,
     "case_nested": None,
 }
+
 for key, value in state_awal.items():
     if key not in st.session_state:
         st.session_state[key] = value
 
+
 def reset_hasil():
+    """Menghapus hasil deteksi lama ketika data peserta berubah."""
     st.session_state.hasil_nested = None
     st.session_state.hasil_hash = None
     st.session_state.case_nested = None
 
+
+# ============================================================
 # 6. DASHBOARD
+# ============================================================
 if menu == "Dashboard":
-    st.header("Dashboard")
-    st.write(
-        "Selamat datang di Sistem Deteksi Pendaftaran "
-        "Ganda Peserta Event."
-    )
-    kolom1, kolom2 = st.columns(2)
-    kolom1.metric(
-        "Jumlah Peserta Awal",
-        len(peserta_awal)
-    )
-    kolom2.metric(
-        "Jumlah Peserta Baru",
-        len(st.session_state.peserta_baru)
-    )
-    st.subheader("Data Peserta Awal")
-    st.dataframe(
-        pd.DataFrame(peserta_awal),
-        use_container_width=True,
-        hide_index=True
+
+    st.markdown(
+        f"""
+        <div class="welcome-card">
+            <div class="welcome-title">
+                Selamat datang di Sistem Deteksi Pendaftaran
+                Ganda Peserta Event.
+            </div>
+            <div class="welcome-stats">
+                <div class="stat-card">
+                    <div class="stat-title">
+                        Jumlah Peserta Awal
+                    </div>
+                    <div class="stat-value">
+                        {len(peserta_awal)}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">
+                        Jumlah Peserta Baru
+                    </div>
+                    <div class="stat-value">
+                        {len(st.session_state.peserta_baru)}
+                    </div>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
-# 7. INPUT PESERTA
-elif menu == "Input Peserta":
-    st.header("Input Peserta Baru")
-    st.write(
-        "Masukkan data peserta yang ingin diperiksa "
-        "apakah terdapat duplikasi email."
-    )
-    with st.form("form_peserta"):
-        nama = st.text_input("Nama Peserta")
-        email = st.text_input("Email Peserta")
-        submit = st.form_submit_button("Tambah Peserta")
-        if submit:
-            if not nama.strip() or not email.strip():
-                st.warning("Nama dan email harus diisi.")
-            else:
-                peserta_baru = {
-                    "nama": nama.strip(),
-                    "email": email.strip()
+    # --------------------------------------------------------
+    # DAFTAR PESERTA AWAL
+    # --------------------------------------------------------
+    with st.container(key="participant_card"):
+        st.markdown(
+            """
+            <div class="participant-title">
+                Daftar Peserta
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        df_peserta = pd.DataFrame(
+            [
+                {
+                    "No": i + 1,
+                    "Nama": peserta["nama"],
+                    "Email": peserta["email"]
                 }
-                st.session_state.peserta_baru.append(
-                    peserta_baru
-                )
-                reset_hasil()
-                st.success(
-                    f"Peserta {nama.strip()} berhasil ditambahkan."
-                )
-    st.divider()
-    st.subheader("Daftar Peserta Baru")
-    if st.session_state.peserta_baru:
-        df_baru = pd.DataFrame(
-            st.session_state.peserta_baru
+                for i, peserta in enumerate(peserta_awal)
+            ]
         )
+
         st.dataframe(
-            df_baru,
+            df_peserta,
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            column_config={
+                "No": st.column_config.NumberColumn(
+                    "No",
+                    width="small"
+                ),
+                "Nama": st.column_config.TextColumn(
+                    "Nama Peserta",
+                    width="medium"
+                ),
+                "Email": st.column_config.TextColumn(
+                    "Email",
+                    width="large"
+                )
+            }
         )
-        if st.button("Hapus Semua Peserta"):
-            st.session_state.peserta_baru = []
-            reset_hasil()
-            st.rerun()
-    else:
-        st.info("Belum ada peserta baru yang dimasukkan.")
 
-# 8. HASIL DETEKSI
+    # --------------------------------------------------------
+    # DAFTAR PESERTA BARU
+    # --------------------------------------------------------
+    with st.container(key="new_participant_card"):
+        st.markdown(
+            """
+            <div class="participant-title">
+                Daftar Peserta Baru
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        if st.session_state.peserta_baru:
+            df_peserta_baru = pd.DataFrame(
+                [
+                    {
+                        "No": i + 1,
+                        "Nama": peserta["nama"],
+                        "Email": peserta["email"]
+                    }
+                    for i, peserta in enumerate(
+                        st.session_state.peserta_baru
+                    )
+                ]
+            )
+
+            st.dataframe(
+                df_peserta_baru,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "No": st.column_config.NumberColumn(
+                        "No",
+                        width="small"
+                    ),
+                    "Nama": st.column_config.TextColumn(
+                        "Nama Peserta",
+                        width="medium"
+                    ),
+                    "Email": st.column_config.TextColumn(
+                        "Email",
+                        width="large"
+                    )
+                }
+            )
+        else:
+            st.info("Belum ada peserta baru yang dimasukkan.")
+
+        # ----------------------------------------------------
+        # FORM TAMBAH PESERTA
+        # ----------------------------------------------------
+        st.markdown(
+            """
+            <div class="input-card">
+                <div class="input-title">
+                    Tambah Peserta Baru
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        with st.form("form_peserta_dashboard", clear_on_submit=True):
+            nama = st.text_input(
+                "Nama Peserta",
+                placeholder="Masukkan nama peserta"
+            )
+
+            email = st.text_input(
+                "Email Peserta",
+                placeholder="Masukkan email peserta"
+            )
+
+            submit = st.form_submit_button(
+                "➕ Tambah Peserta",
+                use_container_width=True
+            )
+
+            if submit:
+                nama = nama.strip()
+                email = email.strip()
+
+                if not nama or not email:
+                    st.warning("Nama dan email harus diisi.")
+                elif "@" not in email or "." not in email.split("@")[-1]:
+                    st.warning("Masukkan alamat email dengan format yang benar.")
+                else:
+                    peserta_baru = {
+                        "nama": nama,
+                        "email": email
+                    }
+
+                    st.session_state.peserta_baru.append(peserta_baru)
+                    reset_hasil()
+
+                    st.success(
+                        f"Peserta {nama} berhasil ditambahkan."
+                    )
+                    st.rerun()
+
+
+# ============================================================
+# 7. HALAMAN HASIL DETEKSI
+# ============================================================
 elif menu == "Hasil Deteksi":
-    st.header("Hasil Deteksi Duplikasi")
-    st.write(
-        "Jalankan algoritma Nested Loop dan Hash Set "
-        "untuk melihat hasil deteksi serta proses perbandingannya."
-    )
+
+    with st.container(key="hasil_header_card"):
+        st.markdown(
+            """
+            <div class="hasil-header">
+                <div class="hasil-title">
+                    Hasil Deteksi Duplikasi
+                </div>
+                <div class="hasil-subtitle">
+                    Perbandingan algoritma Nested Loop dan Hash Set
+                    dalam mendeteksi duplikasi data peserta.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
     st.divider()
-    st.write(
-        f"Peserta awal: {len(peserta_awal)} | "
-        f"Peserta baru: {len(st.session_state.peserta_baru)}"
-    )
 
-    # TOMBOL MULAI DETEKSI
-    if st.button(
-        "▶ Mulai Deteksi",
-        type="primary",
-        use_container_width=True
-    ):
-        if not st.session_state.peserta_baru:
-            st.warning(
-                "Masukkan peserta baru terlebih dahulu."
-            )
-        else:
-            with st.spinner("Sedang menjalankan algoritma..."):
-                st.session_state.hasil_nested = (
-                    cek_duplikasi_nested_loop(
-                        peserta_awal,
-                        st.session_state.peserta_baru
-                    )
-                )
-                st.session_state.hasil_hash = (
-                    cek_duplikasi_hash_set(
-                        peserta_awal,
-                        st.session_state.peserta_baru
-                    )
-                )
-            st.success(
-                "Deteksi Nested Loop dan Hash Set berhasil dijalankan!"
-            )
+    with st.container(key="detection_control_card"):
 
-    # AMBIL HASIL
-    hasil_nested = st.session_state.hasil_nested
-    hasil_hash = st.session_state.hasil_hash
-
-    # TAMPILKAN HASIL JIKA SUDAH DIJALANKAN
-    if hasil_nested is not None and hasil_hash is not None:
-        # TENTUKAN CASE NESTED LOOP
-        case_nested = None
-        if hasil_nested["peserta_ditemukan"] is not None:
-            case_nested = tentukan_case(
-                hasil_nested["posisi_ditemukan"],
-                len(peserta_awal),
-                True
-            )
-        else:
-            case_nested = tentukan_case(
-                None,
-                len(peserta_awal),
-                False
-            )
-        st.divider()
-
-        # HASIL PERBANDINGAN
-        kolom_nested, kolom_hash = st.columns(2)
-        # ----------------------------------------------------
-        # HASIL NESTED LOOP
-        # ----------------------------------------------------
-        with kolom_nested:
-            with st.container(border=True):
-                st.subheader("Nested Loop")
-                st.write(
-                    f"**Data Duplikat:** "
-                    f"{len(hasil_nested['duplikat'])}"
-                )
-                st.write(
-                    f"**Kompleksitas Waktu:** "
-                    f"{case_nested['kompleksitas']}"
-                )
-                st.write(
-                    f"**Case:** {case_nested['case']}"
-                )
-                st.write(
-                    f"**Jumlah Perbandingan:** "
-                    f"{hasil_nested['jumlah_perbandingan']}"
-                )
-                st.write(
-                    f"**Waktu Eksekusi:** "
-                    f"{hasil_nested['waktu_eksekusi']:.8f} detik"
-                )
-                st.write(
-                    f"**Penggunaan Memori:** "
-                    f"{format_memori(hasil_nested['memori'])}"
-                )
-                st.write("Daftar Data Duplikat:")
-                if hasil_nested["duplikat"]:
-                    st.dataframe(
-                        pd.DataFrame(hasil_nested["duplikat"]),
-                        use_container_width=True,
-                        hide_index=True
-                    )
-                else:
-                    st.info("Tidak ditemukan data duplikat.")
+        st.markdown(
+            f"""
+            <div class="detection-info">
+                <div class="detection-count">
+                    Peserta Awal: <b>{len(peserta_awal)}</b>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    Peserta Baru: <b>{len(st.session_state.peserta_baru)}</b>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         # ----------------------------------------------------
-        # HASIL HASH SET
+        # TOMBOL MULAI DETEKSI
         # ----------------------------------------------------
-        with kolom_hash:
-            with st.container(border=True):
-                st.subheader("Hash Set")
-                case_hash = case_hash_set()
-                st.write(
-                    f"**Data Duplikat:** "
-                    f"{len(hasil_hash['duplikat'])}"
-                )
-                st.write(
-                    f"**Kompleksitas Waktu:** "
-                    f"{case_hash['kompleksitas']}"
-                )
-                st.write(
-                    f"**Case:** {case_hash['case']}"
-                )
-                st.write(
-                    f"**Jumlah Pengecekan:** "
-                    f"{hasil_hash['jumlah_pengecekan']}"
-                )
-                st.write(
-                    f"**Waktu Eksekusi:** "
-                    f"{hasil_hash['waktu_eksekusi']:.8f} detik"
-                )
-                st.write(
-                    f"**Penggunaan Memori:** "
-                    f"{format_memori(hasil_hash['memori'])}"
-                )
-                st.write("Daftar Data Duplikat:")
-                if hasil_hash["duplikat"]:
-                    st.dataframe(
-                        pd.DataFrame(hasil_hash["duplikat"]),
-                        use_container_width=True,
-                        hide_index=True
-                    )
-                else:
-                    st.info("Tidak ditemukan data duplikat.")
+        if st.button(
+            "▶ Mulai Deteksi",
+            type="primary",
+            use_container_width=True
+        ):
+            if not st.session_state.peserta_baru:
+                st.warning("Masukkan peserta baru terlebih dahulu.")
+            else:
+                try:
+                    with st.spinner("Sedang menjalankan algoritma..."):
 
-        # DETAIL PROSES INTERNAL ALGORITMA
-        st.divider()
-        st.subheader("Detail Proses Internal Algoritma")
-        kolom_detail_nested, kolom_detail_hash = st.columns(2)
-
-        # ----------------------------------------------------
-        # PROSES NESTED LOOP
-        # ----------------------------------------------------
-        with kolom_detail_nested:
-            with st.container(border=True):
-                st.markdown("### 🔵 Proses Nested Loop")
-                st.write(
-                    "Algoritma membandingkan email peserta baru "
-                    "dengan email yang sudah terdaftar satu per satu."
-                )
-                for langkah in hasil_nested["langkah"]:
-                    with st.expander(
-                        f"Langkah {langkah['nomor']} - {langkah['nama']}"
-                    ):
-                        st.write(
-                            "Email peserta:",
-                            langkah["email"]
+                        st.session_state.hasil_nested = (
+                            cek_duplikasi_nested_loop(
+                                peserta_awal,
+                                st.session_state.peserta_baru
+                            )
                         )
-                        for urutan, detail in enumerate(
-                            langkah["detail"],
-                            start=1
+
+                        st.session_state.hasil_hash = (
+                            cek_duplikasi_hash_set(
+                                peserta_awal,
+                                st.session_state.peserta_baru
+                            )
+                        )
+
+                    st.success(
+                        "Deteksi Nested Loop dan Hash Set berhasil dijalankan!"
+                    )
+
+                except Exception as error:
+                    st.session_state.hasil_nested = None
+                    st.session_state.hasil_hash = None
+                    st.error(f"Terjadi kesalahan saat deteksi: {error}")
+
+        # ----------------------------------------------------
+        # AMBIL HASIL DETEKSI
+        # ----------------------------------------------------
+        hasil_nested = st.session_state.hasil_nested
+        hasil_hash = st.session_state.hasil_hash
+
+        # ====================================================
+        # TAMPILKAN HASIL HANYA JIKA DETEKSI SUDAH DIJALANKAN
+        # ====================================================
+        if hasil_nested is not None and hasil_hash is not None:
+
+            # ------------------------------------------------
+            # TENTUKAN CASE NESTED LOOP
+            # ------------------------------------------------
+            if hasil_nested["peserta_ditemukan"] is not None:
+                case_nested = tentukan_case(
+                    hasil_nested["posisi_ditemukan"],
+                    len(peserta_awal),
+                    True
+                )
+            else:
+                case_nested = tentukan_case(
+                    None,
+                    len(peserta_awal),
+                    False
+                )
+
+            # Case Hash Set yang ditampilkan merepresentasikan
+            # rata-rata kompleksitas satu operasi pencarian.
+            case_hash = case_hash_set()
+
+            # =================================================
+            # HASIL PERBANDINGAN
+            # =================================================
+            kolom_nested, kolom_hash = st.columns(2)
+
+            # -------------------------------------------------
+            # HASIL NESTED LOOP
+            # -------------------------------------------------
+            with kolom_nested:
+                with st.container(border=True):
+                    st.subheader("Nested Loop")
+
+                    st.write(
+                        f"**Data Duplikat:** "
+                        f"{len(hasil_nested['duplikat'])}"
+                    )
+
+                    st.write(
+                        f"**Kompleksitas Waktu:** "
+                        f"{case_nested['kompleksitas']}"
+                    )
+
+                    st.write(
+                        f"**Case:** {case_nested['case']}"
+                    )
+
+                    st.write(
+                        f"**Jumlah Perbandingan:** "
+                        f"{hasil_nested['jumlah_perbandingan']}"
+                    )
+
+                    st.write(
+                        f"**Waktu Eksekusi:** "
+                        f"{hasil_nested['waktu_eksekusi']:.8f} detik"
+                    )
+
+                    st.write(
+                        f"**Penggunaan Memori:** "
+                        f"{format_memori(hasil_nested['memori'])}"
+                    )
+
+                    st.write("Daftar Data Duplikat:")
+
+                    if hasil_nested["duplikat"]:
+                        st.dataframe(
+                            pd.DataFrame(hasil_nested["duplikat"]),
+                            use_container_width=True,
+                            hide_index=True
+                        )
+                    else:
+                        st.info("Tidak ditemukan data duplikat.")
+
+            # -------------------------------------------------
+            # HASIL HASH SET
+            # -------------------------------------------------
+            with kolom_hash:
+                with st.container(border=True):
+                    st.subheader("Hash Set")
+
+                    st.write(
+                        f"**Data Duplikat:** "
+                        f"{len(hasil_hash['duplikat'])}"
+                    )
+
+                    st.write(
+                        f"**Kompleksitas Waktu:** "
+                        f"{case_hash['kompleksitas']}"
+                    )
+
+                    st.write(
+                        f"**Case:** {case_hash['case']}"
+                    )
+
+                    st.write(
+                        f"**Jumlah Pengecekan:** "
+                        f"{hasil_hash['jumlah_pengecekan']}"
+                    )
+
+                    st.write(
+                        f"**Waktu Eksekusi:** "
+                        f"{hasil_hash['waktu_eksekusi']:.8f} detik"
+                    )
+
+                    st.write(
+                        f"**Penggunaan Memori:** "
+                        f"{format_memori(hasil_hash['memori'])}"
+                    )
+
+                    st.write("Daftar Data Duplikat:")
+
+                    if hasil_hash["duplikat"]:
+                        st.dataframe(
+                            pd.DataFrame(hasil_hash["duplikat"]),
+                            use_container_width=True,
+                            hide_index=True
+                        )
+                    else:
+                        st.info("Tidak ditemukan data duplikat.")
+
+            # =================================================
+            # DETAIL PROSES INTERNAL ALGORITMA
+            # =================================================
+            st.divider()
+            st.subheader("Detail Proses Internal Algoritma")
+
+            kolom_detail_nested, kolom_detail_hash = st.columns(2)
+
+            # -------------------------------------------------
+            # PROSES NESTED LOOP
+            # -------------------------------------------------
+            with kolom_detail_nested:
+                with st.container(border=True):
+                    st.markdown("### 🔵 Proses Nested Loop")
+
+                    st.write(
+                        "Algoritma membandingkan email peserta baru "
+                        "dengan email yang sudah terdaftar satu per satu."
+                    )
+
+                    for langkah in hasil_nested["langkah"]:
+                        with st.expander(
+                            f"Langkah {langkah['nomor']} - {langkah['nama']}"
                         ):
                             st.write(
-                                f"{urutan}. "
-                                f"{detail['email_diperiksa']} "
-                                f"vs {detail['email_pembanding']}"
+                                "Email peserta:",
+                                langkah["email"]
                             )
-                            if detail["hasil"] == "Sama":
-                                st.success(
-                                    f"Email sama! Duplikat ditemukan "
-                                    f"pada posisi {detail['posisi']}."
-                                )
-                            else:
-                                st.warning("Email tidak sama.")
-                        if langkah["status"] == "Duplikat":
-                            st.error(langkah["keterangan"])
-                        else:
-                            st.success(langkah["keterangan"])
 
-        # ----------------------------------------------------
-        # PROSES HASH SET
-        # ----------------------------------------------------
-        with kolom_detail_hash:
-            with st.container(border=True):
-                st.markdown("### 🟢 Proses Hash Set")
-                st.write(
-                    "Algoritma membentuk Hash Set dari email peserta "
-                    "awal, kemudian memeriksa keanggotaan setiap "
-                    "email peserta baru."
-                )
-                with st.expander("Tahap 1 - Membentuk Hash Set"):
-                    st.write("Email yang dimasukkan ke Hash Set:")
-                    for email in hasil_hash["isi_awal_hash_set"]:
-                        st.code(email)
-                for langkah in hasil_hash["langkah"]:
-                    with st.expander(
-                        f"Langkah {langkah['nomor']} - {langkah['nama']}"
-                    ):
-                        st.write(
-                            "Email yang diperiksa:",
-                            langkah["email"]
-                        )
-                        if langkah["ditemukan"]:
-                            st.success("Email ditemukan di Hash Set!")
-                            st.error("Status: Duplikat")
-                        else:
-                            st.warning(
-                                "Email tidak ditemukan di Hash Set."
-                            )
-                            st.success(
-                                "Email ditambahkan ke Hash Set."
-                            )
-                        st.write(langkah["keterangan"])
-                with st.expander("Tahap Akhir - Isi Hash Set"):
+                            for urutan, detail in enumerate(
+                                langkah["detail"],
+                                start=1
+                            ):
+                                st.write(
+                                    f"{urutan}. "
+                                    f"{detail['email_diperiksa']} "
+                                    f"vs {detail['email_pembanding']}"
+                                )
+
+                                if detail["hasil"] == "Sama":
+                                    st.success(
+                                        f"Email sama! Duplikat ditemukan "
+                                        f"pada posisi {detail['posisi']}."
+                                    )
+                                else:
+                                    st.warning("Email tidak sama.")
+
+                            if langkah["status"] == "Duplikat":
+                                st.error(langkah["keterangan"])
+                            else:
+                                st.success(langkah["keterangan"])
+
+            # -------------------------------------------------
+            # PROSES HASH SET
+            # -------------------------------------------------
+            with kolom_detail_hash:
+                with st.container(border=True):
+                    st.markdown("### 🟢 Proses Hash Set")
+
                     st.write(
-                        "Email yang tersimpan setelah seluruh "
-                        "peserta baru diperiksa:"
+                        "Algoritma membentuk Hash Set dari email peserta "
+                        "awal, kemudian memeriksa keanggotaan setiap "
+                        "email peserta baru."
                     )
-                    for email in hasil_hash["isi_akhir_hash_set"]:
-                        st.code(email)
-        # KESIMPULAN PERBANDINGAN
-        st.divider()
-        st.subheader("Kesimpulan Perbandingan")
-        if (
-            len(hasil_nested["duplikat"])
-            == len(hasil_hash["duplikat"])
-        ):
-            st.success(
-                "Kedua algoritma menghasilkan jumlah data "
-                "duplikat yang sama."
+
+                    with st.expander("Tahap 1 - Membentuk Hash Set"):
+                        st.write("Email yang dimasukkan ke Hash Set:")
+
+                        for email_terdaftar in hasil_hash["isi_awal_hash_set"]:
+                            st.code(email_terdaftar)
+
+                    for langkah in hasil_hash["langkah"]:
+                        with st.expander(
+                            f"Langkah {langkah['nomor']} - {langkah['nama']}"
+                        ):
+                            st.write(
+                                "Email yang diperiksa:",
+                                langkah["email"]
+                            )
+
+                            if langkah["ditemukan"]:
+                                st.success("Email ditemukan di Hash Set!")
+                                st.error("Status: Duplikat")
+                            else:
+                                st.warning(
+                                    "Email tidak ditemukan di Hash Set."
+                                )
+                                st.success(
+                                    "Email ditambahkan ke Hash Set."
+                                )
+
+                            st.write(langkah["keterangan"])
+
+                    with st.expander("Tahap Akhir - Isi Hash Set"):
+                        st.write(
+                            "Email yang tersimpan setelah seluruh "
+                            "peserta baru diperiksa:"
+                        )
+
+                        for email_terdaftar in hasil_hash["isi_akhir_hash_set"]:
+                            st.code(email_terdaftar)
+
+            # =================================================
+            # KESIMPULAN PERBANDINGAN
+            # =================================================
+            st.divider()
+            st.subheader("Kesimpulan Perbandingan")
+
+            if (
+                len(hasil_nested["duplikat"])
+                == len(hasil_hash["duplikat"])
+            ):
+                st.success(
+                    "Kedua algoritma menghasilkan jumlah data "
+                    "duplikat yang sama."
+                )
+            else:
+                st.warning(
+                    "Hasil kedua algoritma berbeda. Periksa kembali "
+                    "implementasi dan data yang digunakan."
+                )
+
+            st.caption(
+                "Catatan: jumlah perbandingan Nested Loop dan jumlah "
+                "pengecekan Hash Set merupakan jenis operasi yang berbeda. "
+                "Kompleksitas O(1) pada Hash Set menggambarkan rata-rata "
+                "satu operasi pencarian, sedangkan waktu eksekusi aktual "
+                "dapat berubah sesuai perangkat dan kondisi sistem."
             )
+
         else:
-            st.warning(
-                "Hasil kedua algoritma berbeda. Periksa kembali "
-                "implementasi dan data yang digunakan."
+            st.info(
+                "Klik tombol Mulai Deteksi untuk melihat hasil perbandingan."
             )
-        st.caption(
-            "Catatan: jumlah perbandingan Nested Loop dan jumlah "
-            "pengecekan Hash Set merupakan jenis operasi yang berbeda. "
-            "Waktu eksekusi dapat berubah sesuai perangkat dan "
-            "kondisi sistem."
-        )
-    else:
-        st.info(
-            "Klik tombol Mulai Deteksi untuk melihat hasil perbandingan."
-        )
