@@ -57,8 +57,8 @@ with st.container(key="top_nav"):
             st.rerun()
 
     with kolom_hasil:
-        if st.button("Hasil Deteksi", use_container_width=True):
-            st.session_state.menu = "Hasil Deteksi"
+        if st.button("Deteksi Duplikasi", use_container_width=True):
+            st.session_state.menu = "Deteksi Duplikasi"
             st.rerun()
 
 menu = st.session_state.menu
