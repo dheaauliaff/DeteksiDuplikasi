@@ -1,5 +1,5 @@
-from time import perf_counter
-import tracemalloc
+from time import perf_counter #mencatat wkatu
+import tracemalloc #penggunaan memori
 
 
 def cek_duplikasi_nested_loop(data_awal, data_baru):
@@ -12,6 +12,8 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
     duplikat = []
     langkah = []
     jumlah_perbandingan = 0
+    
+    hasil_per_data = []
 
     posisi_ditemukan = None
     peserta_ditemukan = None
@@ -20,10 +22,14 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
         email_baru = peserta["email"].strip().lower()
         ditemukan = False
         detail_perbandingan = []
+        jumlah_perbandingan_data = 0
+        posisi_ditemukan_data = None
+        jumlah_data_diperiksa = len(email_terdaftar)
         for posisi, email_lama in enumerate(
             email_terdaftar
         ):
             jumlah_perbandingan += 1
+            jumlah_perbandingan_data += 1
             sama = email_baru == email_lama
             detail_perbandingan.append({
                 "email_diperiksa": email_baru,
@@ -39,6 +45,7 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
                 ditemukan = True
                 posisi_ditemukan = posisi
                 peserta_ditemukan = peserta
+                posisi_ditemukan_data = posisi
                 break
         if ditemukan:
             status = "Duplikat"
@@ -54,6 +61,35 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
                 "ditambahkan ke daftar."
             )
             email_terdaftar.append(email_baru)
+
+        if posisi_ditemukan_data is None:
+            case_data = "Worst Case"
+            kompleksitas_data = "O(n)"
+        elif posisi_ditemukan_data == 0:
+            case_data = "Best Case"
+            kompleksitas_data = "O(1)"
+        elif posisi_ditemukan_data == jumlah_data_diperiksa - 1:
+            case_data = "Worst Case"
+            kompleksitas_data = "O(n)"
+        else:
+            case_data = "Average Case"
+            kompleksitas_data = "O(n)"
+
+        hasil_per_data.append({
+            "nomor": nomor,
+            "nama": peserta["nama"],
+            "email": peserta["email"],
+            "status": status,
+            "posisi_ditemukan": (
+                posisi_ditemukan_data + 1
+                if posisi_ditemukan_data is not None
+                else None
+            ),
+            "kompleksitas": kompleksitas_data,
+            "case": case_data,
+            "jumlah_perbandingan": jumlah_perbandingan_data
+        })
+
         langkah.append({
             "nomor": nomor,
             "nama": peserta["nama"],
@@ -69,6 +105,7 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
     return {
         "duplikat": duplikat,
         "langkah": langkah,
+        "hasil_per_data": hasil_per_data,
         "jumlah_perbandingan": jumlah_perbandingan,
         "waktu_eksekusi": selesai - mulai,
         "memori": peak,

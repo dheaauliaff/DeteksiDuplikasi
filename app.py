@@ -529,16 +529,67 @@ elif menu == "Deteksi Duplikasi":
                     )
 
                     st.write("Daftar Data Duplikat:")
-
                     if hasil_nested["duplikat"]:
-                        st.dataframe(
-                            pd.DataFrame(hasil_nested["duplikat"]),
-                            use_container_width=True,
-                            hide_index=True
-                        )
+                        with st.expander(
+                            f"🔽 Tampilkan Detail Data Duplikat "
+                            f"({len(hasil_nested['duplikat'])} data)"
+                        ):
+                            data_duplikat = [
+                                data
+                                for data in hasil_nested["hasil_per_data"]
+                                if data["status"] == "Duplikat"
+                            ]
+
+                            # Bentuk tabel detail
+                            df_detail_duplikat = pd.DataFrame(
+                                [
+                                    {
+                                        "No": i + 1,
+                                        "Nama": data["nama"],
+                                        "Email": data["email"],
+                                        "Kompleksitas Waktu": data["kompleksitas"],
+                                        "Case": data["case"],
+                                        "Jumlah Perbandingan": data[
+                                            "jumlah_perbandingan"
+                                        ]
+                                    }
+                                    for i, data in enumerate(data_duplikat)
+                                ]
+                            )
+
+                            st.dataframe(
+                                df_detail_duplikat,
+                                use_container_width=True,
+                                hide_index=True,
+                                column_config={
+                                    "No": st.column_config.NumberColumn(
+                                        "No",
+                                        width="small"
+                                    ),
+                                    "Nama": st.column_config.TextColumn(
+                                        "Nama",
+                                        width="medium"
+                                    ),
+                                    "Email": st.column_config.TextColumn(
+                                        "Email",
+                                        width="large"
+                                    ),
+                                    "Kompleksitas Waktu": st.column_config.TextColumn(
+                                        "Kompleksitas Waktu",
+                                        width="medium"
+                                    ),
+                                    "Case": st.column_config.TextColumn(
+                                        "Case",
+                                        width="medium"
+                                    ),
+                                    "Jumlah Perbandingan": st.column_config.NumberColumn(
+                                        "Jumlah Perbandingan",
+                                        width="medium"
+                                    )
+                                }
+                            )
                     else:
                         st.info("Tidak ditemukan data duplikat.")
-
 
             # -------------------------------------------------
             # HASIL HASH SET
