@@ -80,6 +80,7 @@ peserta_awal = [
     {"nama": "Lina", "email": "lina@gmail.com"},
     {"nama": "Epi", "email": "epi@gmail.com"},
     {"nama": "Maya", "email": "maya@gmail.com"},
+    {"nama": "eel", "email": "eel@gmail.com"},
 ]
 
 # ============================================================
