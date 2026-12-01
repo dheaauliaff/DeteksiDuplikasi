@@ -1,7 +1,7 @@
-#HASH SET
+# #HASH SET
+
 from time import perf_counter
 import tracemalloc
-
 
 def cek_duplikasi_hash_set(data_awal, data_baru):
     tracemalloc.start()
@@ -61,12 +61,17 @@ def cek_duplikasi_hash_set(data_awal, data_baru):
             kompleksitas_data = "O(1)"
             case_data = "Average Case"
 
+
         else:
             status = "Bukan Duplikat"
             keterangan = "Email belum ada dan ditambahkan ke Hash Set."
             sudah_terdaftar.add(key)
             kompleksitas_data = "O(1)"
             case_data = "Average Case"
+
+        # ----------------------------------------------------
+        # Simpan hasil per data
+        # ----------------------------------------------------
 
         hasil_per_data.append({
             "nomor": nomor,

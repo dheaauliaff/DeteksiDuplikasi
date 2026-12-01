@@ -1001,8 +1001,8 @@ elif menu == "Deteksi Duplikasi":
             # KESIMPULAN PERBANDINGAN
             # =================================================
            # =================================================
-# KESIMPULAN PERBANDINGAN
-# =================================================
+            # KESIMPULAN PERBANDINGAN
+            # =================================================
             st.divider()
 
             st.subheader("Kesimpulan Perbandingan")
@@ -1058,16 +1058,16 @@ elif menu == "Deteksi Duplikasi":
                     """
                 )
             elif (
-                operasi_lebih_cepat == "Nested Loop"
+                operasi_lebih_efisien == "Nested Loop"
                 and waktu_lebih_cepat == "Nested Loop"
             ):
 
                 if hasil_nested["waktu_eksekusi"] < hasil_hash["waktu_eksekusi"]:
-                    operasi_lebih_cepat = "Nested Loop"
+                    operasi_lebih_efisien = "Nested Loop"
                 elif hasil_hash["waktu_eksekusi"] < hasil_nested["waktu_eksekusi"]:
-                    operasi_lebih_cepat = "Hash Set"
+                    operasi_lebih_efisien = "Hash Set"
                 else:
-                    operasi_lebih_cepat = "Waktu Keduanya Sama"
+                    operasi_lebih_efisien = "Waktu Keduanya Sama"
                 st.success(
                     f"""
                     **Nested Loop lebih efisien berdasarkan hasil pengujian.**
