@@ -584,6 +584,92 @@ def load_css():
             .st-key-detail_hash_card p {
                 line-height: 1.6 !important;
             }
+
+            /* ============================================================
+            DETAIL PERHITUNGAN NESTED LOOP
+            ============================================================ */
+
+            .calculation-card {
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                padding: 18px 20px;
+                margin-top: 12px;
+                margin-bottom: 10px;
+            }
+
+            .calculation-card h4 {
+                margin: 0 0 16px 0;
+                color: #4f46e5;
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .calculation-card p {
+                margin: 7px 0;
+                color: #374151;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .calculation-detail {
+                background: #f8f9ff;
+                border-left: 4px solid #6c4ed9;
+                border-radius: 10px;
+                padding: 18px 20px;
+                margin: 12px 0;
+            }
+
+            .calculation-detail b {
+                color: #374151;
+                font-size: 14px;
+            }
+
+            .calculation-formula {
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 12px 15px;
+                margin: 10px 0 18px 0;
+                color: #4f46e5;
+                font-size: 15px;
+                font-weight: 600;
+                font-family: monospace;
+            }
+
+            .calculation-detail p {
+                margin: 12px 0 0 0;
+                color: #374151;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .calculation-reason {
+                background: #f4f7fb;
+                border-radius: 10px;
+                padding: 15px 18px;
+                margin: 10px 0 18px 0;
+            }
+
+            .calculation-reason b {
+                color: #374151;
+                font-size: 14px;
+            }
+
+            .calculation-reason p {
+                margin: 8px 0 0 0;
+                color: #4b5563;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .total-calculation-title {
+                margin-top: 20px;
+                margin-bottom: 12px;
+                color: #4f46e5;
+                font-size: 17px;
+                font-weight: 700;
+            }
         </style>
         """,
         unsafe_allow_html=True

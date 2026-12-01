@@ -351,13 +351,12 @@ if menu == "Dashboard":
             )
 
             if submit:
-                nama = nama.strip()
-                email = email.strip()
-
                 if not nama or not email:
                     st.warning("Nama dan email harus diisi.")
-                elif "@" not in email or "." not in email.split("@")[-1]:
-                    st.warning("Masukkan alamat email dengan format yang benar.")
+
+                elif not email.lower().endswith("@gmail.com"):
+                    st.error("Email harus menggunakan @gmail.com.")
+
                 else:
                     peserta_baru = {
                         "nama": nama,
@@ -365,13 +364,14 @@ if menu == "Dashboard":
                     }
 
                     st.session_state.peserta_baru.append(peserta_baru)
+
                     reset_hasil()
 
                     st.success(
                         f"Peserta {nama} berhasil ditambahkan."
                     )
-                    st.rerun()
 
+                    st.rerun()
 
 # ============================================================
 # 7. HALAMAN HASIL DETEKSI
@@ -591,6 +591,149 @@ elif menu == "Deteksi Duplikasi":
                     else:
                         st.info("Tidak ditemukan data duplikat.")
 
+                    # ============================================================
+                    # DETAIL PERHITUNGAN NESTED LOOP
+                    # ============================================================
+                    with st.expander("🔽 Detail Perhitungan Nested Loop"):
+                        st.markdown(
+                            """
+                            <div class="detail-section-title">
+                                Perhitungan Internal Nested Loop
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
+                        # --------------------------------------------------------
+                        # PERHITUNGAN SETIAP DATA
+                        # --------------------------------------------------------
+                        for data in hasil_nested["hasil_per_data"]:
+                            st.markdown(
+                                f"""
+                                <div class="calculation-card">
+                                    <h4>Data {data["nomor"]}</h4>
+                                    <p>
+                                        <b>Nama</b> : {data["nama"]}
+                                    </p>
+                                    <p>
+                                        <b>Email</b> : {data["email"]}
+                                    </p>
+                                    <p>
+                                        <b>Jumlah data diperiksa</b> :
+                                        {data["jumlah_data_diperiksa"]}
+                                    </p>
+                                    <p>
+                                        <b>Posisi ditemukan</b> :
+                                        {
+                                            data["posisi_ditemukan"]
+                                            if data["posisi_ditemukan"] is not None
+                                            else "Tidak ditemukan"
+                                        }
+                                    </p>
+                                </div>
+                                """,
+                                unsafe_allow_html=True
+                            )
+
+                            # ----------------------------------------------------
+                            # PERHITUNGAN
+                            # ----------------------------------------------------
+                            jumlah = data["jumlah_perbandingan"]
+                            if jumlah <= 10:
+                                bentuk_perhitungan = " + ".join(
+                                    ["1"] * jumlah
+                                )
+                            else:
+                                bentuk_perhitungan = (
+                                    "1 + 1 + 1 + ... + 1"
+                                )
+                            st.markdown(
+                                f"""
+                                <div class="calculation-detail">
+                                    <b>Perhitungan:</b>
+                                    <div class="calculation-formula">
+                                        {bentuk_perhitungan}
+                                        <br>
+                                        = {jumlah} perbandingan
+                                    </div>
+                                    <p>
+                                        <b>Case:</b><br>
+                                        {data["case"]}
+                                    </p>
+                                    <p>
+                                        <b>Kompleksitas:</b><br>
+                                        {data["kompleksitas"]}
+                                    </p>
+                                </div>
+                                """,
+                                unsafe_allow_html=True
+                            )
+
+                            # ----------------------------------------------------
+                            # ALASAN
+                            # ----------------------------------------------------
+                            posisi = data["posisi_ditemukan"]
+                            if posisi is not None:
+                                if posisi == 1:
+                                    alasan = (
+                                        "Email langsung ditemukan pada posisi pertama."
+                                    )
+                                elif data["case"] == "Average Case":
+                                    alasan = (
+                                        f"Email ditemukan pada posisi ke-{posisi}, "
+                                        f"sehingga algoritma berhenti setelah "
+                                        f"melakukan {jumlah} perbandingan."
+                                    )
+                                else:
+                                    alasan = (
+                                        f"Email ditemukan pada posisi ke-{posisi}, "
+                                        f"sehingga algoritma berhenti setelah "
+                                        f"melakukan {jumlah} perbandingan."
+                                    )
+                            else:
+                                alasan = (
+                                    "Email tidak ditemukan pada seluruh data, "
+                                    f"sehingga algoritma melakukan "
+                                    f"{jumlah} perbandingan."
+                                )
+                            st.markdown(
+                                f"""
+                                <div class="calculation-reason">
+                                    <b>Alasan:</b>
+                                    <p>
+                                        {alasan}
+                                    </p>
+                                </div>
+                                """,
+                                unsafe_allow_html=True
+                            )
+                            st.divider()
+                        # --------------------------------------------------------
+                        # TOTAL PERBANDINGAN
+                        # --------------------------------------------------------
+                        st.markdown(
+                            """
+                            <div class="total-calculation-title">
+                                Total Perbandingan Keseluruhan
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
+                        semua_perbandingan = [
+                            data["jumlah_perbandingan"]
+                            for data in hasil_nested["hasil_per_data"]
+                        ]
+                        total_perbandingan = sum(semua_perbandingan)
+                        if semua_perbandingan:
+                            nama_perhitungan = [
+                                f'{data["nama"]} = {data["jumlah_perbandingan"]}'
+                                for data in hasil_nested["hasil_per_data"]
+                            ]
+                            st.code(
+                                "\n".join(nama_perhitungan)
+                                + "\n----------------"
+                                + f"\nTotal = {total_perbandingan} perbandingan"
+                            )
+
             # -------------------------------------------------
             # HASIL HASH SET
             # -------------------------------------------------
@@ -683,7 +826,6 @@ elif menu == "Deteksi Duplikasi":
                     )
 
                     for langkah in hasil_nested["langkah"]:
-
                         with st.expander(
                             f"Langkah {langkah['nomor']} - {langkah['nama']}"
                         ):
@@ -759,7 +901,6 @@ elif menu == "Deteksi Duplikasi":
                             st.code(email_terdaftar)
 
                     for langkah in hasil_hash["langkah"]:
-
                         with st.expander(
                             f"Langkah {langkah['nomor']} - {langkah['nama']}"
                         ):
@@ -807,29 +948,106 @@ elif menu == "Deteksi Duplikasi":
             # =================================================
             # KESIMPULAN PERBANDINGAN
             # =================================================
+           # =================================================
+# KESIMPULAN PERBANDINGAN
+# =================================================
             st.divider()
+
             st.subheader("Kesimpulan Perbandingan")
 
+            # Ambil data hasil
+            jumlah_nested = hasil_nested["jumlah_perbandingan"]
+            jumlah_hash = hasil_hash["jumlah_pengecekan"]
+
+            waktu_nested = hasil_nested["waktu_eksekusi"]
+            waktu_hash = hasil_hash["waktu_eksekusi"]
+
+            # -------------------------------------------------
+            # PERBANDINGAN JUMLAH OPERASI
+            # -------------------------------------------------
+            if jumlah_nested > jumlah_hash:
+                operasi_lebih_efisien = "Hash Set"
+            elif jumlah_hash > jumlah_nested:
+                operasi_lebih_efisien = "Nested Loop"
+            else:
+                operasi_lebih_efisien = "Keduanya sama"
+
+            # -------------------------------------------------
+            # PERBANDINGAN WAKTU EKSEKUSI
+            # -------------------------------------------------
+            if waktu_nested > waktu_hash:
+                waktu_lebih_cepat = "Hash Set"
+            elif waktu_hash > waktu_nested:
+                waktu_lebih_cepat = "Nested Loop"
+            else:
+                waktu_lebih_cepat = "Keduanya sama"
+
+            # -------------------------------------------------
+            # HASIL KESIMPULAN
+            # -------------------------------------------------
             if (
-                len(hasil_nested["duplikat"])
-                == len(hasil_hash["duplikat"])
+                operasi_lebih_efisien == "Hash Set"
+                and waktu_lebih_cepat == "Hash Set"
             ):
                 st.success(
-                    "Kedua algoritma menghasilkan jumlah data "
-                    "duplikat yang sama."
-                )
-            else:
-                st.warning(
-                    "Hasil kedua algoritma berbeda. Periksa kembali "
-                    "implementasi dan data yang digunakan."
+                    f"""
+                    **Hash Set lebih efisien berdasarkan hasil pengujian.**
+
+                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**,
+                    sedangkan Hash Set hanya membutuhkan **{jumlah_hash} pengecekan**.
+
+                    Dari sisi waktu eksekusi, Nested Loop membutuhkan
+                    **{waktu_nested:.8f} detik**, sedangkan Hash Set membutuhkan
+                    **{waktu_hash:.8f} detik**.
+
+                    Dengan demikian, pada data yang diuji, **Hash Set lebih efisien**
+                    karena menggunakan lebih sedikit operasi dan memiliki waktu
+                    eksekusi yang lebih cepat.
+                    """
                 )
 
+            elif (
+                operasi_lebih_cepat == "Nested Loop"
+                and waktu_lebih_cepat == "Nested Loop"
+            ):
+                st.success(
+                    f"""
+                    **Nested Loop lebih efisien berdasarkan hasil pengujian.**
+
+                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**,
+                    sedangkan Hash Set membutuhkan **{jumlah_hash} pengecekan**.
+
+                    Dari sisi waktu eksekusi, Nested Loop membutuhkan
+                    **{waktu_nested:.8f} detik**, sedangkan Hash Set membutuhkan
+                    **{waktu_hash:.8f} detik**.
+
+                    Dengan demikian, pada data yang diuji, **Nested Loop lebih efisien**
+                    berdasarkan jumlah operasi dan waktu eksekusi.
+                    """
+                )
+
+            else:
+                st.info(
+                    f"""
+                    **Hasil perbandingan menunjukkan hasil yang berbeda.**
+
+                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**
+                    dengan waktu eksekusi **{waktu_nested:.8f} detik**.
+
+                    Hash Set membutuhkan **{jumlah_hash} pengecekan**
+                    dengan waktu eksekusi **{waktu_hash:.8f} detik**.
+
+                    Berdasarkan jumlah operasi, **{operasi_lebih_efisien} lebih efisien**,
+                    sedangkan berdasarkan waktu eksekusi, **{waktu_lebih_cepat} lebih cepat**.
+                    """
+                )
+
+            # -------------------------------------------------
+            # KOMPLEKSITAS
+            # -------------------------------------------------
             st.caption(
-                "Catatan: jumlah perbandingan Nested Loop dan jumlah "
-                "pengecekan Hash Set merupakan jenis operasi yang berbeda. "
-                "Kompleksitas O(1) pada Hash Set menggambarkan rata-rata "
-                "satu operasi pencarian, sedangkan waktu eksekusi aktual "
-                "dapat berubah sesuai perangkat dan kondisi sistem."
+                f"Hasil waktu eksekusi aktual dapat berbeda "
+                f"tergantung jumlah data dan kondisi perangkat."
             )
 
         else:

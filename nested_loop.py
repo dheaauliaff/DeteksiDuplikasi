@@ -80,6 +80,7 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
             "nama": peserta["nama"],
             "email": peserta["email"],
             "status": status,
+            "jumlah_data_diperiksa": jumlah_data_diperiksa,
             "posisi_ditemukan": (
                 posisi_ditemukan_data + 1
                 if posisi_ditemukan_data is not None
