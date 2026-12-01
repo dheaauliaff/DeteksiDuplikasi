@@ -23,12 +23,19 @@ def cek_duplikasi_hash_set(data_awal, data_baru):
     langkah = []
     jumlah_pengecekan = 0
 
+    # Menyimpan hasil setiap data
+    hasil_per_data = []
+
     # 3. PROSES HASH SET
     for nomor, peserta in enumerate(data_baru, start=1):
         email = peserta["email"].strip().lower()
 
         # Satu email = satu kali pengecekan
         jumlah_pengecekan += 1
+
+        # Karena Hash Set menggunakan lookup,
+        # setiap data membutuhkan 1 kali pengecekan
+        jumlah_pengecekan_data = 1
 
         # Pengecekan menggunakan Hash Set
         ditemukan = email in sudah_terdaftar
@@ -38,6 +45,9 @@ def cek_duplikasi_hash_set(data_awal, data_baru):
                 "Email sudah ditemukan di Hash Set."
             )
             duplikat.append(peserta)
+
+            kompleksitas_data = "O(1)"
+            case_data = "Average Case"
         else:
             status = "Bukan Duplikat"
             keterangan = (
@@ -45,6 +55,21 @@ def cek_duplikasi_hash_set(data_awal, data_baru):
                 "ke Hash Set."
             )
             sudah_terdaftar.add(email)
+
+            kompleksitas_data = "O(1)"
+            case_data = "Average Case"
+        # ----------------------------------------------------
+        # Simpan hasil per data
+        # ----------------------------------------------------
+        hasil_per_data.append({
+            "nomor": nomor,
+            "nama": peserta["nama"],
+            "email": peserta["email"],
+            "status": status,
+            "kompleksitas": kompleksitas_data,
+            "case": case_data,
+            "jumlah_pengecekan": jumlah_pengecekan_data
+        })
 
         # Simpan proses untuk ditampilkan
         langkah.append({
@@ -65,6 +90,7 @@ def cek_duplikasi_hash_set(data_awal, data_baru):
     return {
         "duplikat": duplikat,
         "langkah": langkah,
+        "hasil_per_data": hasil_per_data,
         "isi_awal_hash_set": isi_awal_hash_set,
         "isi_akhir_hash_set": sorted(sudah_terdaftar),
         "jumlah_pengecekan": jumlah_pengecekan,
