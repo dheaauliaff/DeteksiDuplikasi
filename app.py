@@ -321,9 +321,9 @@ elif menu == "Deteksi Duplikasi":
             unsafe_allow_html=True
         )
 
-        # ----------------------------------------------------
-        # TOMBOL MULAI DETEKSI
-        # ----------------------------------------------------
+# ----------------------------------------------------
+# TOMBOL MULAI DETEKSI
+# ----------------------------------------------------
         if st.button(
             "▶ Deteksi Duplikasi",
             type="primary",
@@ -358,20 +358,20 @@ elif menu == "Deteksi Duplikasi":
                     st.session_state.hasil_hash = None
                     st.error(f"Terjadi kesalahan saat deteksi: {error}")
 
-        # ----------------------------------------------------
-        # AMBIL HASIL DETEKSI
-        # ----------------------------------------------------
+# ----------------------------------------------------
+# AMBIL HASIL DETEKSI
+# ----------------------------------------------------
         hasil_nested = st.session_state.hasil_nested
         hasil_hash = st.session_state.hasil_hash
 
-        # ====================================================
-        # TAMPILKAN HASIL HANYA JIKA DETEKSI SUDAH DIJALANKAN
-        # ====================================================
+# ====================================================
+# TAMPILKAN HASIL HANYA JIKA DETEKSI SUDAH DIJALANKAN
+# ====================================================
         if hasil_nested is not None and hasil_hash is not None:
 
-            # ------------------------------------------------
-            # TENTUKAN CASE NESTED LOOP
-            # ------------------------------------------------
+# -----------------------------------------------------
+# TENTUKAN CASE NESTED LOOP
+# ------------------------------------------------------
             if hasil_nested["peserta_ditemukan"] is not None:
                 case_nested = tentukan_case(
                     hasil_nested["posisi_ditemukan"],
@@ -389,14 +389,14 @@ elif menu == "Deteksi Duplikasi":
             # rata-rata kompleksitas satu operasi pencarian.
             case_hash = case_hash_set()
 
-            # =================================================
-            # HASIL PERBANDINGAN
-            # =================================================
+# =================================================
+# HASIL PERBANDINGAN
+# =================================================
             kolom_nested, kolom_hash = st.columns(2)
 
-            # -------------------------------------------------
-            # HASIL NESTED LOOP
-            # -------------------------------------------------
+# -------------------------------------------------
+# HASIL NESTED LOOP
+# -------------------------------------------------
             with kolom_nested:
                 with st.container(key="nested_result_card"):
 
@@ -907,9 +907,7 @@ elif menu == "Deteksi Duplikasi":
                             "isi_akhir_hash_set"
                         ]:
                             st.code(email_terdaftar)
-            # =================================================
-            # KESIMPULAN PERBANDINGAN
-            # =================================================
+
            # =================================================
             # KESIMPULAN PERBANDINGAN
             # =================================================
