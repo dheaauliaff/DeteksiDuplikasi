@@ -57,7 +57,9 @@ def cek_duplikasi_nested_loop(data_awal, data_baru):
         ):
             jumlah_perbandingan += 1 # Menambah total jumlah perbandingan
             jumlah_perbandingan_data += 1 # Menambah jumlah perbandingan untuk peserta yang sedang diperiksa
-            sama = email_baru == email_lama # Membandingkan email baru dengan email lama
+
+            #proses utama perbandingan
+            sama = email_baru == email_lama 
             # Menyimpan detail hasil perbandingan
             detail_perbandingan.append({
                 "email_diperiksa": email_baru,

@@ -670,6 +670,131 @@ def load_css():
                 font-size: 17px;
                 font-weight: 700;
             }
+
+            /* =========================================================
+            CARD PERBANDINGAN
+            ========================================================= */
+
+            .comparison-card {
+                width: 80%;
+                margin: 25px auto 30px auto;
+                padding: 30px 40px;
+                background-color: #ffffff;
+                border-radius: 22px;
+                box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.10);
+                border: 1px solid #e5e7eb;
+                box-sizing: border-box;
+            }
+
+            /* JUDUL */
+            .comparison-title {
+                color: #333333;
+                text-align: center;
+                font-size: 24px;
+                font-weight: 700;
+                margin-bottom: 28px;
+            }
+
+            /* BAGIAN OPERASI / WAKTU / MEMORI */
+            .comparison-section {
+                margin-bottom: 25px;
+            }
+
+            /* JUDUL BAGIAN */
+            .comparison-section-title {
+                font-size: 17px;
+                font-weight: 700;
+                color: #374151;
+                margin-bottom: 12px;
+            }
+
+            /* BARIS */
+            .comparison-row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            /* NAMA ALGORITMA */
+            .comparison-label {
+                width: 120px;
+                min-width: 120px;
+                font-size: 14px;
+                font-weight: 600;
+                color: #555555;
+            }
+
+            /* AREA BAR */
+            .comparison-bar-container {
+                flex: 1;
+                height: 32px;
+                background-color: #f1f3f7;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            /* BAR */
+            .comparison-bar {
+                height: 100%;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                padding-left: 12px;
+                padding-right: 10px;
+                color: white;
+                font-size: 13px;
+                font-weight: 600;
+                white-space: nowrap;
+                box-sizing: border-box;
+                min-width: 50px;
+            }
+
+            /* NESTED LOOP */
+            .bar-nested {
+                background: linear-gradient(
+                    90deg,
+                    #6c4ed9,
+                    #8b6bea
+                );
+            }
+
+            /* HASH SET */
+            .bar-hash {
+                background: linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #4f8cff
+                );
+            }
+
+            /* =========================================================
+            RINGKASAN
+            ========================================================= */
+
+            .comparison-summary {
+                margin-top: 28px;
+                padding: 18px 20px;
+                background-color: #f8f9fc;
+                border: 1px solid #e5e7eb;
+                border-left: 5px solid #6c4ed9;
+                border-radius: 12px;
+            }
+
+            /* JUDUL RINGKASAN */
+            .comparison-summary-title {
+                font-size: 17px;
+                font-weight: 700;
+                color: #333333;
+                margin-bottom: 12px;
+            }
+
+            /* ISI RINGKASAN */
+            .comparison-summary p {
+                margin: 8px 0;
+                font-size: 14px;
+                color: #555555;
+                line-height: 1.6;
+            }
         </style>
         """,
         unsafe_allow_html=True

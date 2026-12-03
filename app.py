@@ -908,12 +908,10 @@ elif menu == "Deteksi Duplikasi":
                         ]:
                             st.code(email_terdaftar)
 
-           # =================================================
-            # KESIMPULAN PERBANDINGAN
+            # =================================================
+            # PERBANDINGAN VISUAL
             # =================================================
             st.divider()
-
-            st.subheader("Kesimpulan Perbandingan")
 
             # Ambil data hasil
             jumlah_nested = hasil_nested["jumlah_perbandingan"]
@@ -922,101 +920,180 @@ elif menu == "Deteksi Duplikasi":
             waktu_nested = hasil_nested["waktu_eksekusi"]
             waktu_hash = hasil_hash["waktu_eksekusi"]
 
-            # -------------------------------------------------
-            # PERBANDINGAN JUMLAH OPERASI
-            # -------------------------------------------------
-            if jumlah_nested > jumlah_hash:
-                operasi_lebih_efisien = "Hash Set"
-            elif jumlah_hash > jumlah_nested:
-                operasi_lebih_efisien = "Nested Loop"
+            memori_nested = hasil_nested["memori"]
+            memori_hash = hasil_hash["memori"]
+
+            # =================================================
+            # 1. HITUNG OPRASI BAR
+            # =================================================
+            maks_operasi = max(jumlah_nested, jumlah_hash, 1)
+
+            persen_nested_operasi = (jumlah_nested / maks_operasi) * 100
+            persen_hash_operasi = (jumlah_hash / maks_operasi) * 100
+
+            # Waktu
+            maks_waktu = max(waktu_nested, waktu_hash, 0.00000001)
+
+            persen_nested_waktu = (waktu_nested / maks_waktu) * 100
+            persen_hash_waktu = (waktu_hash / maks_waktu) * 100
+
+            # Memori
+            maks_memori = max(memori_nested, memori_hash, 1)
+
+            persen_nested_memori = (memori_nested / maks_memori) * 100
+            persen_hash_memori = (memori_hash / maks_memori) * 100
+
+            # =================================================
+            # 2. TENTUKAN RINGKASAN
+            # =================================================
+            if jumlah_nested < jumlah_hash:
+                operasi_text = "Nested Loop menggunakan lebih sedikit operasi."
+            elif jumlah_hash < jumlah_nested:
+                operasi_text = "Hash Set menggunakan lebih sedikit operasi."
             else:
-                operasi_lebih_efisien = "Keduanya sama"
+                operasi_text = "Keduanya menggunakan jumlah operasi yang sama."
 
-            # -------------------------------------------------
-            # PERBANDINGAN WAKTU EKSEKUSI
-            # -------------------------------------------------
-            if waktu_nested > waktu_hash:
-                waktu_lebih_cepat = "Hash Set"
-            elif waktu_hash > waktu_nested:
-                waktu_lebih_cepat = "Nested Loop"
+
+            if waktu_nested < waktu_hash:
+                waktu_text = "Nested Loop memiliki waktu eksekusi lebih rendah."
+            elif waktu_hash < waktu_nested:
+                waktu_text = "Hash Set memiliki waktu eksekusi lebih rendah."
             else:
-                waktu_lebih_cepat = "Keduanya sama"
+                waktu_text = "Keduanya memiliki waktu eksekusi yang sama."
 
-            # -------------------------------------------------
-            # HASIL KESIMPULAN
-            # -------------------------------------------------
-            if (
-                operasi_lebih_efisien == "Hash Set"
-                and waktu_lebih_cepat == "Hash Set"
-            ):
-                st.success(
-                    f"""
-                    **Hash Set lebih efisien berdasarkan hasil pengujian.**
 
-                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**,
-                    sedangkan Hash Set hanya membutuhkan **{jumlah_hash} pengecekan**.
-
-                    Dari sisi waktu eksekusi, Nested Loop membutuhkan
-                    **{waktu_nested:.8f} detik**, sedangkan Hash Set membutuhkan
-                    **{waktu_hash:.8f} detik**.
-
-                    Dengan demikian, pada data yang diuji, **Hash Set lebih efisien**
-                    karena menggunakan lebih sedikit operasi dan memiliki waktu
-                    eksekusi yang lebih cepat.
-                    """
-                )
-            elif (
-                operasi_lebih_efisien == "Nested Loop"
-                and waktu_lebih_cepat == "Nested Loop"
-            ):
-
-                if hasil_nested["waktu_eksekusi"] < hasil_hash["waktu_eksekusi"]:
-                    operasi_lebih_efisien = "Nested Loop"
-                elif hasil_hash["waktu_eksekusi"] < hasil_nested["waktu_eksekusi"]:
-                    operasi_lebih_efisien = "Hash Set"
-                else:
-                    operasi_lebih_efisien = "Waktu Keduanya Sama"
-                st.success(
-                    f"""
-                    **Nested Loop lebih efisien berdasarkan hasil pengujian.**
-
-                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**,
-                    sedangkan Hash Set membutuhkan **{jumlah_hash} pengecekan**.
-
-                    Dari sisi waktu eksekusi, Nested Loop membutuhkan
-                    **{waktu_nested:.8f} detik**, sedangkan Hash Set membutuhkan
-                    **{waktu_hash:.8f} detik**.
-
-                    Dengan demikian, pada data yang diuji, **Nested Loop lebih efisien**
-                    berdasarkan jumlah operasi dan waktu eksekusi.
-                    """
-                )
-
+            if memori_nested < memori_hash:
+                memori_text = "Nested Loop menggunakan memori lebih rendah."
+            elif memori_hash < memori_nested:
+                memori_text = "Hash Set menggunakan memori lebih rendah."
             else:
-                st.info(
-                    f"""
-                    **Hasil perbandingan menunjukkan hasil yang berbeda.**
+                memori_text = "Keduanya menggunakan memori yang sama."
 
-                    Nested Loop membutuhkan **{jumlah_nested} perbandingan**
-                    dengan waktu eksekusi **{waktu_nested:.8f} detik**.
+            # =================================================
+            # 3. CARD PERBANDINGAN
+            # =================================================
+            st.markdown(
+                f"""
+                <div class="comparison-card">
+                    <div class="comparison-title">
+                        ⚖️ Perbandingan Nested Loop dan Hash Set
+                    </div>
 
-                    Hash Set membutuhkan **{jumlah_hash} pengecekan**
-                    dengan waktu eksekusi **{waktu_hash:.8f} detik**.
+                <!-- ================= OPERASI ================= -->
+                <div class="comparison-section">
+                    <div class="comparison-section-title">
+                        🔢 Jumlah Operasi
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">
+                            Nested Loop
+                        </div>
+                        <div class="comparison-bar-container">
+                            <div
+                                class="comparison-bar bar-nested"
+                                style="width: {persen_nested_operasi:.2f}%;">
+                                {jumlah_nested} Perbandingan
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">
+                            Hash Set
+                        </div>
+                        <div class="comparison-bar-container">
+                            <div
+                                class="comparison-bar bar-hash"
+                                style="width: {persen_hash_operasi:.2f}%;">
+                                {jumlah_hash} Pemeriksaan
+                            </div>
+                        </div>
+                    </div>
+                    <p>
+                        <b>Kesimpulan Jumlah Operasi:</b> {operasi_text}
+                    </p>
+                </div>
+                <!-- ================= WAKTU ================= -->
+                <div class="comparison-section">
+                    <div class="comparison-section-title">
+                        ⏱️ Waktu Eksekusi
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">
+                            Nested Loop
+                        </div>
+                        <div class="comparison-bar-container">
+                            <div
+                                class="comparison-bar bar-nested"
+                                style="width: {persen_nested_waktu:.2f}%;">
+                                {waktu_nested:.8f} detik
+                            </div>
+                        </div>
+                    </div>
 
-                    Berdasarkan jumlah operasi, **{operasi_lebih_efisien} lebih efisien**,
-                    sedangkan berdasarkan waktu eksekusi, **{waktu_lebih_cepat} lebih cepat**.
-                    """
-                )
+                <div class="comparison-row">
+                    <div class="comparison-label">
+                        Hash Set
+                    </div>
+                    <div class="comparison-bar-container">
+                        <div
+                            class="comparison-bar bar-hash"
+                            style="width: {persen_hash_waktu:.2f}%;">
+                            {waktu_hash:.8f} detik
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    <b>Kesimpulan Waktu Eksekusi:</b> {waktu_text}
+                </p>
+                </div>
 
-            # -------------------------------------------------
-            # KOMPLEKSITAS
-            # -------------------------------------------------
-            st.caption(
-                f"Hasil waktu eksekusi aktual dapat berbeda "
-                f"tergantung jumlah data dan kondisi perangkat."
-            )
+                <!-- ================= MEMORI ================= -->
+                <div class="comparison-section">
+                    <div class="comparison-section-title">
+                        💾 Penggunaan Memori
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">
+                            Nested Loop
+                        </div>
+                        <div class="comparison-bar-container">
+                            <div
+                                class="comparison-bar bar-nested"
+                                style="width: {persen_nested_memori:.2f}%;">
+                                {format_memori(memori_nested)}
+                            </div>
+                        </div>
+                    </div>
 
-        else:
-            st.info(
-                "Klik tombol Mulai Deteksi untuk melihat hasil perbandingan."
+                <div class="comparison-row">
+                    <div class="comparison-label">
+                        Hash Set
+                    </div>
+                    <div class="comparison-bar-container">
+                        <div
+                            class="comparison-bar bar-hash"
+                            style="width: {persen_hash_memori:.2f}%;">
+                            {format_memori(memori_hash)}
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    <b>Kesimpulan Penggunaan Memori:</b> {memori_text}
+                </p>
+                </div>
+
+                <div class="comparison-summary">
+                    <div class="comparison-summary-title">
+                        📌 Ringkasan Hasil Pengujian
+                    </div>
+                    <p>
+                        <b>Kesimpulan:</b>
+                        Hasil pengujian menunjukkan adanya perbedaan
+                        karakteristik antara Nested Loop dan Hash Set
+                        pada jumlah operasi, waktu eksekusi, dan penggunaan memori.
+                    </p>
+                </div>
+                </div>
+                """,
+                unsafe_allow_html=True
             )
