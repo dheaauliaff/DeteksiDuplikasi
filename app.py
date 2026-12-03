@@ -4,6 +4,7 @@
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+import textwrap
 
 from style import load_css
 from nested_loop import cek_duplikasi_nested_loop
@@ -973,29 +974,63 @@ elif menu == "Deteksi Duplikasi":
             # 3. CARD PERBANDINGAN
             # =================================================
             st.markdown(
-                f"""
-                <div class="comparison-card">
-                    <div class="comparison-title">
-                        ⚖️ Perbandingan Nested Loop dan Hash Set
-                    </div>
-
-                <!-- ================= OPERASI ================= -->
-                <div class="comparison-section">
-                    <div class="comparison-section-title">
-                        🔢 Jumlah Operasi
-                    </div>
-                    <div class="comparison-row">
-                        <div class="comparison-label">
-                            Nested Loop
+                textwrap.dedent(f"""
+                    <div class="comparison-card">
+                        <div class="comparison-title">
+                            ⚖️ Perbandingan Nested Loop dan Hash Set
                         </div>
-                        <div class="comparison-bar-container">
-                            <div
-                                class="comparison-bar bar-nested"
-                                style="width: {persen_nested_operasi:.2f}%;">
-                                {jumlah_nested} Perbandingan
+    
+                    <!-- ================= OPERASI ================= -->
+                    <div class="comparison-section">
+                        <div class="comparison-section-title">
+                            🔢 Jumlah Operasi
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-label">
+                                Nested Loop
+                            </div>
+                            <div class="comparison-bar-container">
+                                <div
+                                    class="comparison-bar bar-nested"
+                                    style="width: {persen_nested_operasi:.2f}%;">
+                                    {jumlah_nested} Perbandingan
+                                </div>
                             </div>
                         </div>
+                        <div class="comparison-row">
+                            <div class="comparison-label">
+                                Hash Set
+                            </div>
+                            <div class="comparison-bar-container">
+                                <div
+                                    class="comparison-bar bar-hash"
+                                    style="width: {persen_hash_operasi:.2f}%;">
+                                    {jumlah_hash} Pemeriksaan
+                                </div>
+                            </div>
+                        </div>
+                        <p>
+                            <b>Kesimpulan Jumlah Operasi:</b> {operasi_text}
+                        </p>
                     </div>
+                    <!-- ================= WAKTU ================= -->
+                    <div class="comparison-section">
+                        <div class="comparison-section-title">
+                            ⏱️ Waktu Eksekusi
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-label">
+                                Nested Loop
+                            </div>
+                            <div class="comparison-bar-container">
+                                <div
+                                    class="comparison-bar bar-nested"
+                                    style="width: {persen_nested_waktu:.2f}%;">
+                                    {waktu_nested:.8f} detik
+                                </div>
+                            </div>
+                        </div>
+    
                     <div class="comparison-row">
                         <div class="comparison-label">
                             Hash Set
@@ -1003,97 +1038,63 @@ elif menu == "Deteksi Duplikasi":
                         <div class="comparison-bar-container">
                             <div
                                 class="comparison-bar bar-hash"
-                                style="width: {persen_hash_operasi:.2f}%;">
-                                {jumlah_hash} Pemeriksaan
+                                style="width: {persen_hash_waktu:.2f}%;">
+                                {waktu_hash:.8f} detik
                             </div>
                         </div>
                     </div>
                     <p>
-                        <b>Kesimpulan Jumlah Operasi:</b> {operasi_text}
+                        <b>Kesimpulan Waktu Eksekusi:</b> {waktu_text}
                     </p>
-                </div>
-                <!-- ================= WAKTU ================= -->
-                <div class="comparison-section">
-                    <div class="comparison-section-title">
-                        ⏱️ Waktu Eksekusi
                     </div>
+    
+                    <!-- ================= MEMORI ================= -->
+                    <div class="comparison-section">
+                        <div class="comparison-section-title">
+                            💾 Penggunaan Memori
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-label">
+                                Nested Loop
+                            </div>
+                            <div class="comparison-bar-container">
+                                <div
+                                    class="comparison-bar bar-nested"
+                                    style="width: {persen_nested_memori:.2f}%;">
+                                    {format_memori(memori_nested)}
+                                </div>
+                            </div>
+                        </div>
+    
                     <div class="comparison-row">
                         <div class="comparison-label">
-                            Nested Loop
+                            Hash Set
                         </div>
                         <div class="comparison-bar-container">
                             <div
-                                class="comparison-bar bar-nested"
-                                style="width: {persen_nested_waktu:.2f}%;">
-                                {waktu_nested:.8f} detik
+                                class="comparison-bar bar-hash"
+                                style="width: {persen_hash_memori:.2f}%;">
+                                {format_memori(memori_hash)}
                             </div>
                         </div>
-                    </div>
-
-                <div class="comparison-row">
-                    <div class="comparison-label">
-                        Hash Set
-                    </div>
-                    <div class="comparison-bar-container">
-                        <div
-                            class="comparison-bar bar-hash"
-                            style="width: {persen_hash_waktu:.2f}%;">
-                            {waktu_hash:.8f} detik
-                        </div>
-                    </div>
-                </div>
-                <p>
-                    <b>Kesimpulan Waktu Eksekusi:</b> {waktu_text}
-                </p>
-                </div>
-
-                <!-- ================= MEMORI ================= -->
-                <div class="comparison-section">
-                    <div class="comparison-section-title">
-                        💾 Penggunaan Memori
-                    </div>
-                    <div class="comparison-row">
-                        <div class="comparison-label">
-                            Nested Loop
-                        </div>
-                        <div class="comparison-bar-container">
-                            <div
-                                class="comparison-bar bar-nested"
-                                style="width: {persen_nested_memori:.2f}%;">
-                                {format_memori(memori_nested)}
-                            </div>
-                        </div>
-                    </div>
-
-                <div class="comparison-row">
-                    <div class="comparison-label">
-                        Hash Set
-                    </div>
-                    <div class="comparison-bar-container">
-                        <div
-                            class="comparison-bar bar-hash"
-                            style="width: {persen_hash_memori:.2f}%;">
-                            {format_memori(memori_hash)}
-                        </div>
-                    </div>
-                </div>
-                <p>
-                    <b>Kesimpulan Penggunaan Memori:</b> {memori_text}
-                </p>
-                </div>
-
-                <div class="comparison-summary">
-                    <div class="comparison-summary-title">
-                        📌 Ringkasan Hasil Pengujian
                     </div>
                     <p>
-                        <b>Kesimpulan:</b>
-                        Hasil pengujian menunjukkan adanya perbedaan
-                        karakteristik antara Nested Loop dan Hash Set
-                        pada jumlah operasi, waktu eksekusi, dan penggunaan memori.
+                        <b>Kesimpulan Penggunaan Memori:</b> {memori_text}
                     </p>
-                </div>
-                </div>
-                """,
+                    </div>
+    
+                    <div class="comparison-summary">
+                        <div class="comparison-summary-title">
+                            📌 Ringkasan Hasil Pengujian
+                        </div>
+                        <p>
+                            <b>Kesimpulan:</b>
+                            Hasil pengujian menunjukkan adanya perbedaan
+                            karakteristik antara Nested Loop dan Hash Set
+                            pada jumlah operasi, waktu eksekusi, dan penggunaan memori.
+                        </p>
+                    </div>
+                    </div>
+                """),
                 unsafe_allow_html=True
             )

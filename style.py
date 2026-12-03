@@ -227,7 +227,7 @@ def load_css():
         .st-key-participant_card [data-testid="stDataFrame"] {
             background-color: white;
             border-radius: 14px;
-            overflow: hidden;
+            overflow: visible;
         }
 
         /* ==================================================
@@ -670,6 +670,96 @@ def load_css():
                 font-size: 17px;
                 font-weight: 700;
             }
+
+
+            /* =========================================
+            BAR CHART PERBANDINGAN
+            ========================================= */
+
+            .comparison-card {
+            background: white;
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+            box-sizing: border-box;
+        }
+
+            .comparison-title {
+                font-size: 22px;
+                font-weight: 700;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+            .comparison-section {
+                margin-bottom: 25px;
+            }
+
+            .comparison-section-title {
+                font-size: 17px;
+                font-weight: 700;
+                margin-bottom: 15px;
+            }
+
+            .comparison-row {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 12px;
+            }
+
+            .comparison-label {
+                width: 110px;
+                min-width: 110px;
+                font-weight: 600;
+            }
+
+            .comparison-bar-container {
+                flex: 1;
+                background: #edf0f7;
+                border-radius: 8px;
+                overflow: hidden;
+                min-height: 30px;
+            }
+
+            .comparison-bar {
+            min-width: 5px;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+            .bar-nested {
+                background: linear-gradient(90deg, #6c4ed9, #8b6bea);
+            }
+
+            .bar-hash {
+                background: linear-gradient(90deg, #2563eb, #4f8cff);
+            }
+
+            .comparison-summary {
+                background: #f4f7fb;
+                border-radius: 12px;
+                padding: 18px;
+                margin-top: 20px;
+            }
+
+            .comparison-summary-title {
+                font-size: 17px;
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+
         </style>
         """,
         unsafe_allow_html=True
